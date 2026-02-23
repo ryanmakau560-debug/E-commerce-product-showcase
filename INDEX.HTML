@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Electronics Store</title>
+
+<style>
+
+/* simple reset */
+body {
+  margin: 0;
+  font-family: Arial;
+  background-color: #f4f4f4;
+}
+
+/* header */
+header {
+  background-color: #222;
+  color: white;
+  padding: 15px;
+}
+
+h1 {
+  margin: 0;
+}
+
+/* product grid */
+.products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  padding: 20px;
+}
+
+/* product card */
+.card {
+  background: white;
+  padding: 10px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+}
+
+.price {
+  color: green;
+  font-weight: bold;
+}
+
+button {
+  background-color: blue;
+  color: white;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+button:hover {
+  background-color: darkblue;
+}
+
+/* cart sidebar */
+.cart {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 200px;
+  height: 100%;
+  background: white;
+  padding: 10px;
+  border-left: 2px solid black;
+}
+
+/* modal */
+.modal {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background: white;
+  width: 300px;
+  margin: 100px auto;
+  padding: 20px;
+}
+
+@media (max-width: 768px) {
+  .products {
+    grid-template-columns: 1fr;
+  }
+
+  .cart {
+    display: none;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>My Tech Shop</h1>
+</header>
+
+<div class="products">
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Headphones</h3>
+    <p class="price">$50</p>
+    <p>★★★★★</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Keyboard</h3>
+    <p class="price">$80</p>
+    <p>★★★★☆</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Mouse</h3>
+    <p class="price">$30</p>
+    <p>★★★★★</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Smart Watch</h3>
+    <p class="price">$120</p>
+    <p>★★★★☆</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Speaker</h3>
+    <p class="price">$60</p>
+    <p>★★★★★</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200x150">
+    <h3>Laptop Stand</h3>
+    <p class="price">$25</p>
+    <p>★★★★☆</p>
+    <button>Add to Cart</button>
+  </div>
+
+</div>
+
+<!-- cart -->
+<div class="cart">
+  <h3>Cart</h3>
+  <p>Headphones - $50</p>
+  <p>Mouse - $30</p>
+  <hr>
+  <b>Total: $80</b>
+</div>
+
+<!-- modal -->
+<div class="modal" id="myModal">
+  <div class="modal-content">
+    <h3>Product Info</h3>
+    <p>This is a simple product description.</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<script>
+function closeModal() {
+  document.getElementById("myModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
